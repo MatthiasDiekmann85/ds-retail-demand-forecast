@@ -104,6 +104,40 @@ def main() -> None:
         _show_open_decisions(open_decisions)
         return
 
+    available_start = series_frame["date"].min().date()
+    available_end = series_frame["date"].max().date()
+    date_col_start, date_col_end = st.columns(2)
+    with date_col_start:
+        selected_start = st.date_input(
+            "Startdatum",
+            value=available_start,
+            min_value=available_start,
+            max_value=available_end,
+        )
+    with date_col_end:
+        selected_end = st.date_input(
+            "Enddatum",
+            value=available_end,
+            min_value=available_start,
+            max_value=available_end,
+        )
+
+    if selected_start > selected_end:
+        st.warning("Das Startdatum darf nicht nach dem Enddatum liegen.")
+        _show_open_decisions(open_decisions)
+        return
+
+    series_frame = filter_frame_for_window(
+        series_frame,
+        selected_start.isoformat(),
+        selected_end.isoformat(),
+    )
+
+    if series_frame.empty:
+        st.warning("Fuer den gewaehlten Datumsbereich liegen keine Daten vor.")
+        _show_open_decisions(open_decisions)
+        return
+
     col_plot, col_table = st.columns((2, 1))
 
     with col_plot:
