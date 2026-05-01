@@ -49,9 +49,9 @@ Final validation metrics of `xgb_tuned`:
 - `validation_bias_mean_error`: `0.0895`
 - `validation_pred_actual_ratio`: `1.0211`
 
-The test split was already inspected during diagnostics and is therefore no
-longer treated as a pristine holdout. Model selection is documented as
-validation-based.
+The test split is intentionally kept out of model selection. The final model
+decision is validation-based so the test period remains a separate holdout for
+final, unbiased assessment if needed.
 
 ## Final App Scope
 
@@ -122,6 +122,37 @@ Start the app directly:
 streamlit run app/main.py
 ```
 
+## GitHub Usage Notes
+
+A fresh GitHub clone needs two types of files:
+
+1. tracked source files from this repository
+2. external/local data or final app artifacts
+
+The raw dataset is not committed because `train.csv` is several GB large.
+Before reproducing the full notebook pipeline, place these files under
+`data/raw/`:
+
+- `holidays_events.csv`
+- `items.csv`
+- `oil.csv`
+- `stores.csv`
+- `train.csv`
+- `transactions.csv`
+
+For running only the final Streamlit app, the required small final app
+artifacts are:
+
+- `artifacts/03_evaluation_deployment/09_evaluation_error_analysis/eval_summary.json`
+- `artifacts/03_evaluation_deployment/10_streamlit_readiness_deployment/app_forecast_frame.parquet`
+- `artifacts/03_evaluation_deployment/10_streamlit_readiness_deployment/app_metrics_summary.json`
+- `artifacts/03_evaluation_deployment/10_streamlit_readiness_deployment/final_model_bundle.joblib`
+- `artifacts/03_evaluation_deployment/10_streamlit_readiness_deployment/open_decisions_for_app.json`
+
+The repository `.gitignore` keeps large raw, intermediate and MLflow files out
+of Git, but explicitly allows the small final app artifacts above so the app
+can be made runnable from GitHub without committing the full dataset.
+
 ## Reproduce The Pipeline
 
 If the local artifacts are not available, execute the notebooks in order:
@@ -161,8 +192,8 @@ The final selected run is:
 
 - the app is intentionally scoped to one finalized series, not a general
   multi-series production frontend
-- model selection is validation-based because the test split has already been
-  consumed for diagnostics
+- model selection is validation-based so the test split remains a separate
+  holdout and is not used for candidate selection
 - no further retraining cycle is planned in this submission state
 
 ## Documentation

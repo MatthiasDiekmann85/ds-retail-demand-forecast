@@ -1,0 +1,22 @@
+{
+  "selected_model": "xgb_tuned",
+  "selection_basis": "validation",
+  "selection_split": "valid",
+  "selected_series": {
+    "store_nbr": 24,
+    "item_nbr": 115894
+  },
+  "forecast_window_start": "2014-01-01",
+  "forecast_window_end": "2014-03-31",
+  "forecast_horizon_days": 90,
+  "validation_mae": 2.44510237369826,
+  "validation_rmse": 6.532878705795095,
+  "validation_bias_mean_error": 0.0895356910652852,
+  "validation_pred_actual_ratio": 1.0210992662609375,
+  "app_series_mae": 5.531758785247803,
+  "app_series_rmse": 7.460345268249512,
+  "app_series_bias": 0.0032884173560887575,
+  "app_series_pred_actual_ratio": 1.0001909732818604,
+  "app_frame_rows": 90,
+  "available_series": 1
+}

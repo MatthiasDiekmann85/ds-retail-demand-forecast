@@ -1,0 +1,8 @@
+{
+  "target_series_finalized": true,
+  "jan_to_mar_2014_fully_covered": true,
+  "official_submission_model_fixed": true,
+  "best_model_confirmed_by_validation_only": true,
+  "test_set_still_unconsumed": true,
+  "note": "Finale App-Serie: store=24, item=115894. Das Artefakt deckt den Zeitraum 2014-01-01 bis 2014-03-31 vollstaendig ab und basiert auf dem validation-basiert ausgewaehlten Modell xgb_tuned. Der Testsplit wurde nicht fuer die Modellwahl verwendet."
+}

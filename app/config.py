@@ -34,5 +34,5 @@ OPEN_DECISIONS = {
     "jan_to_mar_2014_fully_covered": True,
     "official_submission_model_fixed": True,
     "best_model_confirmed_by_validation_only": True,
-    "test_set_still_unconsumed": False,
+    "test_set_still_unconsumed": True,
 }

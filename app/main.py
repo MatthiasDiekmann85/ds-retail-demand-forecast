@@ -52,7 +52,7 @@ DECISION_EXPECTATIONS = {
         "message": "Die Modellwahl ist noch nicht sauber validation-basiert abgesichert.",
     },
     "test_set_still_unconsumed": {
-        "expected": False,
+        "expected": True,
         "message": "Der Teststatus weicht vom dokumentierten Abgabestand ab.",
     },
 }

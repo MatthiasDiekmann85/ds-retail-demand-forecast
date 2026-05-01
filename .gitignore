@@ -8,6 +8,9 @@ docs/origin/
 docs/final_presentation.md
 docs/final_presentation.pptx
 docs/build_final_presentation.ps1
+!docs/
+docs/**
+!docs/project_overview.md
 
 artifacts/
 mlflow_results/
@@ -19,6 +22,22 @@ mlflow.db
 *.parquet
 *.csv
 *.zip
+
+!artifacts/
+artifacts/**
+!artifacts/03_evaluation_deployment/
+artifacts/03_evaluation_deployment/**
+!artifacts/03_evaluation_deployment/09_evaluation_error_analysis/
+artifacts/03_evaluation_deployment/09_evaluation_error_analysis/**
+!artifacts/03_evaluation_deployment/09_evaluation_error_analysis/eval_summary.json
+!artifacts/03_evaluation_deployment/10_streamlit_readiness_deployment/
+artifacts/03_evaluation_deployment/10_streamlit_readiness_deployment/**
+!artifacts/03_evaluation_deployment/10_streamlit_readiness_deployment/app_forecast_frame.parquet
+!artifacts/03_evaluation_deployment/10_streamlit_readiness_deployment/app_metrics_summary.json
+!artifacts/03_evaluation_deployment/10_streamlit_readiness_deployment/final_model_bundle.joblib
+!artifacts/03_evaluation_deployment/10_streamlit_readiness_deployment/open_decisions_for_app.json
+!artifacts/03_evaluation_deployment/10_streamlit_readiness_deployment/deployment_notes.md
+!artifacts/03_evaluation_deployment/10_streamlit_readiness_deployment/streamlit_start.txt
 
 .env
 .DS_Store

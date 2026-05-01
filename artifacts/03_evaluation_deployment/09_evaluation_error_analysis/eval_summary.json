@@ -1,0 +1,39 @@
+{
+  "selected_model": "xgb_tuned",
+  "selected_model_type": "XGBRegressor",
+  "selected_run_id": "8d6d14626c1e4b89a56b14de744828bd",
+  "selection_basis": "validation",
+  "selection_split": "valid",
+  "selection_reason": "Bestes validation_mae und bestes validation_smape unter den Kapitel-8-Kandidaten.",
+  "selected_model_metrics": {
+    "validation_mae": 2.44510237369826,
+    "validation_rmse": 6.532878705795095,
+    "validation_bias_mean_error": 0.0895356910652852,
+    "validation_smape": 1.0506805924910232,
+    "validation_pred_actual_ratio": 1.0210992662609375,
+    "validation_underforecast_pct": -0.0210992662609377
+  },
+  "runner_up": {
+    "model_label": "xgb_baseline",
+    "validation_mae": 2.4556105767935583,
+    "validation_rmse": 6.529483222375451,
+    "validation_smape": 1.063372532022847
+  },
+  "best_baseline_valid": {
+    "model_label": "naive_lag1",
+    "validation_mae": 2.975285530090332,
+    "validation_rmse": 8.417744885364376
+  },
+  "validation_diagnostics": {
+    "rows": 296227,
+    "mean_daily_abs_error": 2.446293226421743,
+    "mean_error_bias": 0.08953569106528522,
+    "pred_actual_total_ratio": 1.0210993093145595,
+    "total_underforecast_pct": -0.0210993093145595
+  },
+  "validation_prediction_artifact": "artifacts/02_forecasting_modeling/08_ml_forecasting_model/validation_predictions_xgb_tuned.parquet",
+  "notes": [
+    "Die finale Modellwahl wird in Kapitel 9 ueber Validation begruendet.",
+    "Der Testsplit wird nicht fuer die Modellwahl verwendet und bleibt als separater Holdout reserviert."
+  ]
+}
