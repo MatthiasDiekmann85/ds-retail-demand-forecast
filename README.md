@@ -129,9 +129,12 @@ A fresh GitHub clone needs two types of files:
 1. tracked source files from this repository
 2. external/local data or final app artifacts
 
-The raw dataset is not committed because `train.csv` is several GB large.
-Before reproducing the full notebook pipeline, place these files under
-`data/raw/`:
+The raw dataset is not committed because `train.csv` is several GB large. The
+data source is the Kaggle competition
+[`Corporacion Favorita Grocery Sales Forecasting`](https://www.kaggle.com/competitions/favorita-grocery-sales-forecasting/data).
+
+Before reproducing the full notebook pipeline, download the competition data
+from Kaggle and place these files under `data/raw/`:
 
 - `holidays_events.csv`
 - `items.csv`

@@ -9,6 +9,9 @@ Demand Planning in Guayas. Die finale App beantwortet eine fokussierte Frage:
 Wie viele Einheiten eines ausgewaehlten Artikels werden pro Tag in Q1 2014 in
 einer Guayas-Filiale erwartet?
 
+Die Rohdaten stammen aus der Kaggle Competition
+[`Corporacion Favorita Grocery Sales Forecasting`](https://www.kaggle.com/competitions/favorita-grocery-sales-forecasting/data).
+
 Der Projektscope wurde bewusst eingegrenzt:
 
 - Region: nur Stores im Bundesstaat `Guayas`
