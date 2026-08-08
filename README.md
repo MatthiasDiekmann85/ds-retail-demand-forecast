@@ -1,164 +1,156 @@
 # Retail Demand Forecast
 
-Local forecasting project for a Streamlit-based demand planning demo in
-Guayas.
+Lokales Forecast-Projekt fuer eine Streamlit-basierte Demand-Planning-Demo
+fuer den ecuadorianischen Bundesstaat Guayas. Auf Basis des
+Kaggle-Wettbewerbs *Corporacion Favorita Grocery Sales Forecasting* wird eine
+vollstaendige lokale Pipeline von Rohdaten bis zur Streamlit-App umgesetzt.
 
-## Overview
+## Projektursprung und Abgrenzung
 
-This project builds a complete local pipeline from raw retail time-series data
-to a final forecasting app.
+Dieses Repository ist die modularisierte und lokal reproduzierbare Umsetzung
+des Term-8-Time-Series-Projekts. Modellierung, Evaluationsstrategie und
+App-Scope wurden fuer die finale Guayas-Demand-Planning-Demo angepasst.
 
-Final project outcome:
+Das Repository enthaelt ausschliesslich den finalen Projektstand. Private
+Lernunterlagen, Originalnotebooks und interne Arbeitsdokumentation sind bewusst
+nicht Bestandteil des oeffentlichen Projekts.
 
-- final model: `xgb_tuned`
-- selection basis: `validation`
-- final app series: `Store 24 / SKU 115894`
-- forecast window: `2014-01-01` to `2014-03-31`
-- local tracking store: `mlruns/`
+## Projektbeschreibung & Zweck
 
-## Business Goal
+Das Projekt beantwortet eine fokussierte Planungsfrage:
 
-The app answers one focused planning question:
+> Wie viele Einheiten eines ausgewaehlten Artikels werden pro Tag im Zeitraum
+> 1. Januar bis 31. Maerz 2014 in einer Guayas-Filiale erwartet?
 
-> How many units of one selected item are expected to be sold on each day in
-> Q1 2014 in a Guayas store?
+Die App ist absichtlich keine generische Upload-und-Inferenz-Loesung,
+sondern eine kompakte lokale Demand-Planning-Demo fuer genau eine final
+ausgewaehlte Store-SKU-Kombination (`Store 24 / SKU 115894`).
 
-The app is intentionally not a generic upload-and-infer tool. It is a compact
-local demo for one finalized Guayas series.
+### Projektkennzahlen
 
-## Final Model Decision
+| Kategorie               | Wert                                  |
+|-------------------------|---------------------------------------|
+| Finales Modell          | `xgb_tuned`                           |
+| Auswahlbasis            | `validation`                          |
+| Finale App-Serie        | `Store 24 / SKU 115894`               |
+| Forecast-Fenster        | `2014-01-01` bis `2014-03-31`         |
+| App-Artefakt Zeilen     | `90`                                  |
+| MLflow-Run-ID (final)   | `8d6d14626c1e4b89a56b14de744828bd`    |
+| Lokaler Tracking-Store  | `mlruns/`                             |
 
-The final model was selected in
-`notebooks/03_evaluation_deployment/09_evaluation_error_analysis.ipynb`
-from the chapter-8 candidate runs logged in MLflow.
+Finale Validation-Metriken des Modells:
 
-Selected model:
+| Metrik                            | Wert     |
+|-----------------------------------|----------|
+| `validation_mae`                  | `2.4451` |
+| `validation_rmse`                 | `6.5329` |
+| `validation_smape`                | `1.0507` |
+| `validation_bias_mean_error`      | `0.0895` |
+| `validation_pred_actual_ratio`    | `1.0211` |
 
-- `xgb_tuned`
+Metriken auf Serienebene der finalen App-Serie:
 
-Why this model:
+| Metrik              | Wert     |
+|---------------------|----------|
+| `MAE`               | `5.5318` |
+| `RMSE`              | `7.4603` |
+| `Bias`              | `0.0033` |
+| `Pred/Actual Ratio` | `1.0002` |
 
-- best `validation_mae`: `2.4451`
-- best `validation_smape`: `1.0507`
-- runner-up `xgb_baseline` is only marginally better on `validation_rmse`
+## Voraussetzungen
 
-Final validation metrics of `xgb_tuned`:
+- Python 3.10 oder neuer
+- ca. 8 GB freier Arbeitsspeicher (fuer das vollstaendige Pipeline-Replay)
+- ca. 10 GB freier Plattenplatz (Rohdaten, Feature-Artefakte, MLflow-Runs)
+- Optional: Kaggle-Account zum Herunterladen der Rohdaten
 
-- `validation_mae`: `2.4451`
-- `validation_rmse`: `6.5329`
-- `validation_bias_mean_error`: `0.0895`
-- `validation_pred_actual_ratio`: `1.0211`
+Reine App-Nutzung (ohne Notebook-Pipeline) erfordert nur Python,
+die in `requirements.txt` aufgefuehrten Bibliotheken sowie die committeten
+App-Artefakte unter `artifacts/03_evaluation_deployment/10_streamlit_readiness_deployment/`.
 
-The test split is intentionally kept out of model selection. The final model
-decision is validation-based so the test period remains a separate holdout for
-final, unbiased assessment if needed.
+## Quickstart / Installation
 
-## Final App Scope
+1. Repository klonen:
 
-The final app was prepared in
-`notebooks/03_evaluation_deployment/10_streamlit_readiness_deployment.ipynb`.
+   ```bash
+   git clone <repository-url>
+   cd Time_Series_Projekt
+   ```
 
-Final deployment scope:
+2. Abhaengigkeiten installieren:
 
-- finalized series: `Store 24 / SKU 115894`
-- horizon in app artifact: `90` days
-- full coverage of `2014-01-01` to `2014-03-31`
-- deployment artifact rows: `90`
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-Series-level app metrics:
+3. Streamlit-App starten:
 
-- `MAE`: `5.5318`
-- `RMSE`: `7.4603`
-- `Bias`: `0.0033`
-- `Pred/Actual Ratio`: `1.0002`
+   ```bash
+   streamlit run app/main.py
+   ```
 
-Selection rule for the final app series:
+Die App oeffnet im Browser unter `http://localhost:8501`.
 
-- full Q1 2014 coverage required
-- at least `1000` total units in the target window
-- ranking by calibration deviation plus `MAE`
+## Grundlegende Nutzung
 
-## App Screenshot
+Die App stellt vier Bedienelemente bereit:
 
-![Local Streamlit app](screenshots/app_streamlit_final.png)
+- **Serie**: Aktuell ist genau eine final ausgewaehlte Serie verfuegbar
+  (`Store 24 / SKU 115894`).
+- **N-Tages-Modus**: Auswahl des Forecast-Horizonts (`7`, `14`, `28` oder `90` Tage).
+- **Startdatum / Enddatum**: Frei waehlbarer Bereich innerhalb des Forecast-Fensters
+  vom `2014-01-01` bis `2014-03-31`.
+- **CSV herunterladen**: Export der Tagesprognosen als CSV.
 
-## Repository Structure
+In der App werden ueber dem Forecast-Plot vier Live-Metriken (MAE, RMSE, Bias,
+Pred/Actual Ratio) eingeblendet sowie ein Hinweis zur eventuell aktiven
+Bias-Korrektur. Eine tabellarische Ansicht der Tagesprognosen steht
+rechts neben dem Plot zur Verfuegung.
+
+![Lokale Streamlit-App](screenshots/app_streamlit_final.png)
+
+## Repository-Struktur
 
 ```text
-notebooks/
-  01_data_foundation/
-  02_forecasting_modeling/
-  03_evaluation_deployment/
-app/
-data/
-model/
-artifacts/
-mlruns/
-docs/
-screenshots/
+Time_Series_Projekt/
+├── app/                  # Streamlit-Anwendung
+│   ├── main.py           # UI- und Steuerlogik
+│   └── config.py         # Pfade, Konstanten, Default-Serie
+├── data/
+│   ├── data_utils.py     # Laden, Filtern, Aufbereiten des App-Artefakts
+│   └── raw/              # Kaggle-Rohdaten (nicht committet)
+├── model/
+│   ├── forecast_experiments.py  # MLflow-Experiment-Logik (Kapitel 8)
+│   ├── model_utils.py    # Bundle- und Metrik-Loader
+│   ├── chapter8_model_configs.json
+│   └── run_mlflow_experiments.py
+├── notebooks/            # 10 Notebooks der reproduzierbaren Pipeline
+│   ├── 01_data_foundation/
+│   ├── 02_forecasting_modeling/
+│   └── 03_evaluation_deployment/
+├── artifacts/            # erzeugte Artefakte je Notebook
+├── mlruns/               # lokaler MLflow-Tracking-Store
+├── docs/                 # Projektdokumentation
+├── screenshots/          # App-Screenshots
+├── requirements.txt
+└── README.md
 ```
 
-Important locations:
+## Pipeline reproduzieren
 
-- `app/main.py`: Streamlit UI
-- `app/config.py`: app configuration and artifact paths
-- `data/data_utils.py`: app data loading and filtering
-- `model/model_utils.py`: model and metrics loading
-- `artifacts/03_evaluation_deployment/10_streamlit_readiness_deployment/`:
-  final app artifacts
-- `docs/project_overview.md`: concise project context
-
-## Run Locally
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Start the app directly:
-
-```bash
-streamlit run app/main.py
-```
-
-## GitHub Usage Notes
-
-A fresh GitHub clone needs two types of files:
-
-1. tracked source files from this repository
-2. external/local data or final app artifacts
-
-The raw dataset is not committed because `train.csv` is several GB large. The
-data source is the Kaggle competition
-[`Corporacion Favorita Grocery Sales Forecasting`](https://www.kaggle.com/competitions/favorita-grocery-sales-forecasting/data).
-
-Before reproducing the full notebook pipeline, download the competition data
-from Kaggle and place these files under `data/raw/`:
+Falls die kleinen App-Artefakte nicht ausreichen oder die volle Pipeline
+nachvollzogen werden soll, werden die Rohdaten benoetigt. Diese stammen aus
+dem [Kaggle-Wettbewerb](https://www.kaggle.com/competitions/favorita-grocery-sales-forecasting/data)
+und sind unter `data/raw/` abzulegen:
 
 - `holidays_events.csv`
 - `items.csv`
 - `oil.csv`
 - `stores.csv`
-- `train.csv`
+- `train.csv` (mehrere GB)
 - `transactions.csv`
 
-For running only the final Streamlit app, the required small final app
-artifacts are:
-
-- `artifacts/03_evaluation_deployment/09_evaluation_error_analysis/eval_summary.json`
-- `artifacts/03_evaluation_deployment/10_streamlit_readiness_deployment/app_forecast_frame.parquet`
-- `artifacts/03_evaluation_deployment/10_streamlit_readiness_deployment/app_metrics_summary.json`
-- `artifacts/03_evaluation_deployment/10_streamlit_readiness_deployment/final_model_bundle.joblib`
-- `artifacts/03_evaluation_deployment/10_streamlit_readiness_deployment/open_decisions_for_app.json`
-
-The repository `.gitignore` keeps large raw, intermediate and MLflow files out
-of Git, but explicitly allows the small final app artifacts above so the app
-can be made runnable from GitHub without committing the full dataset.
-
-## Reproduce The Pipeline
-
-If the local artifacts are not available, execute the notebooks in order:
+Anschliessend die Notebooks in genau dieser Reihenfolge ausfuehren:
 
 1. `notebooks/01_data_foundation/01_setup_import.ipynb`
 2. `notebooks/01_data_foundation/02_scope_filtering.ipynb`
@@ -171,34 +163,16 @@ If the local artifacts are not available, execute the notebooks in order:
 9. `notebooks/03_evaluation_deployment/09_evaluation_error_analysis.ipynb`
 10. `notebooks/03_evaluation_deployment/10_streamlit_readiness_deployment.ipynb`
 
-Key final artifacts:
+## Weitere Dokumentation
 
-- `artifacts/03_evaluation_deployment/09_evaluation_error_analysis/eval_summary.json`
-- `artifacts/03_evaluation_deployment/10_streamlit_readiness_deployment/app_forecast_frame.parquet`
-- `artifacts/03_evaluation_deployment/10_streamlit_readiness_deployment/app_metrics_summary.json`
-- `artifacts/03_evaluation_deployment/10_streamlit_readiness_deployment/final_model_bundle.joblib`
+Der fachliche Scope, die Modellwahl und die Deployment-Logik sind kompakt in
+[docs/project_overview.md](docs/project_overview.md) zusammengefasst.
 
-## MLflow
+## Limitationen
 
-The local MLflow store is:
-
-```text
-mlruns/
-```
-
-The final selected run is:
-
-- run id: `8d6d14626c1e4b89a56b14de744828bd`
-- run name: `xgb_tuned`
-
-## Limitations
-
-- the app is intentionally scoped to one finalized series, not a general
-  multi-series production frontend
-- model selection is validation-based so the test split remains a separate
-  holdout and is not used for candidate selection
-- no further retraining cycle is planned in this submission state
-
-## Documentation
-
-- `docs/project_overview.md`
+- Die App ist absichtlich auf eine einzige finale Guayas-Serie zugeschnitten,
+  nicht auf eine generische Multi-Series-Produktionsoberflaeche.
+- Die Modellwahl ist validation-basiert. Der Testsplit bleibt als separater
+  Holdout reserviert und wird nicht fuer die Candidate Selection genutzt.
+- Es ist im aktuellen Abgabestand kein automatischer Retraining-Zyklus
+  vorgesehen.
