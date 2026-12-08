@@ -1,32 +1,14 @@
 # Retail Demand Forecast
 
-Lokales Forecast-Projekt fuer eine Streamlit-basierte Demand-Planning-Demo
-fuer den ecuadorianischen Bundesstaat Guayas. Auf Basis des
-Kaggle-Wettbewerbs *Corporacion Favorita Grocery Sales Forecasting* wird eine
-vollstaendige lokale Pipeline von Rohdaten bis zur Streamlit-App umgesetzt.
+Wie viele Einheiten eines Artikels verkauft eine Filiale morgen? Für Filiale 24 in der ecuadorianischen Provinz Guayas vergleiche ich die Tagesprognosen für Artikel 115894 mit dem tatsächlichen Absatz. Vom 1. Januar bis zum 31. März 2014 lag die Prognose für diesen Artikel im Mittel um **5,53 Einheiten pro Tag** daneben.
 
-## Projektursprung und Abgrenzung
+Die Streamlit-Demo zeigt die 90 Tageswerte als Verlauf und Tabelle. Für die Modellwahl vergleiche ich mehrere Verfahren anhand der Verkäufe vom 4. Februar bis zum 3. März 2014. Dort erzielt das abgestimmte XGBoost-Modell mit **2,45 Einheiten** den niedrigsten mittleren absoluten Fehler unter den Kandidaten.
 
-Dieses Repository ist die modularisierte und lokal reproduzierbare Umsetzung
-des Time-Series-Projekts. Modellierung, Evaluationsstrategie und
-App-Scope wurden fuer die finale Guayas-Demand-Planning-Demo angepasst.
+![Streamlit-Demo mit Absatzprognose, Ist-Werten und Fehlermaßen für Filiale 24 und Artikel 115894](screenshots/app_streamlit_final.png)
 
-Das Repository enthaelt ausschliesslich den finalen Projektstand. Private
-Lernunterlagen, Originalnotebooks und interne Arbeitsdokumentation sind bewusst
-nicht Bestandteil des oeffentlichen Projekts.
+[Analyse in den Notebooks](notebooks/) · [Projektdokumentation](#weitere-dokumentation)
 
-## Projektbeschreibung & Zweck
-
-Das Projekt beantwortet eine fokussierte Planungsfrage:
-
-> Wie viele Einheiten eines ausgewaehlten Artikels werden pro Tag im Zeitraum
-> 1. Januar bis 31. Maerz 2014 in einer Guayas-Filiale erwartet?
-
-Die App ist absichtlich keine generische Upload-und-Inferenz-Loesung,
-sondern eine kompakte lokale Demand-Planning-Demo fuer genau eine final
-ausgewaehlte Store-SKU-Kombination (`Store 24 / SKU 115894`).
-
-### Projektkennzahlen
+## Projektkennzahlen
 
 | Kategorie               | Wert                                  |
 |-------------------------|---------------------------------------|
@@ -64,8 +46,8 @@ Metriken auf Serienebene der finalen App-Serie:
 - ca. 10 GB freier Plattenplatz (Rohdaten, Feature-Artefakte, MLflow-Runs)
 - Optional: Kaggle-Account zum Herunterladen der Rohdaten
 
-Reine App-Nutzung (ohne Notebook-Pipeline) erfordert nur Python,
-die in `requirements.txt` aufgefuehrten Bibliotheken sowie die committeten
+Für die lokale Demo genügen Python,
+die in `requirements.txt` aufgeführten Bibliotheken sowie die mitgelieferten
 App-Artefakte unter `artifacts/03_evaluation_deployment/10_streamlit_readiness_deployment/`.
 
 ## Quickstart / Installation
@@ -73,8 +55,8 @@ App-Artefakte unter `artifacts/03_evaluation_deployment/10_streamlit_readiness_d
 1. Repository klonen:
 
    ```bash
-   git clone <repository-url>
-   cd Time_Series_Projekt
+   git clone https://github.com/MatthiasDiekmann85/ds-retail-demand-forecast.git
+   cd ds-retail-demand-forecast
    ```
 
 2. Abhaengigkeiten installieren:
@@ -89,7 +71,7 @@ App-Artefakte unter `artifacts/03_evaluation_deployment/10_streamlit_readiness_d
    streamlit run app/main.py
    ```
 
-Die App oeffnet im Browser unter `http://localhost:8501`.
+Nach dem lokalen Start öffnet sich die App im Browser unter `http://localhost:8501`.
 
 ## Grundlegende Nutzung
 
@@ -107,12 +89,10 @@ Pred/Actual Ratio) eingeblendet sowie ein Hinweis zur eventuell aktiven
 Bias-Korrektur. Eine tabellarische Ansicht der Tagesprognosen steht
 rechts neben dem Plot zur Verfuegung.
 
-![Lokale Streamlit-App](screenshots/app_streamlit_final.png)
-
 ## Repository-Struktur
 
 ```text
-Time_Series_Projekt/
+ds-retail-demand-forecast/
 ├── app/                  # Streamlit-Anwendung
 │   ├── main.py           # UI- und Steuerlogik
 │   └── config.py         # Pfade, Konstanten, Default-Serie
@@ -165,8 +145,14 @@ Anschliessend die Notebooks in genau dieser Reihenfolge ausfuehren:
 
 ## Weitere Dokumentation
 
-Der fachliche Scope, die Modellwahl und die Deployment-Logik sind kompakt in
-[docs/project_overview.md](docs/project_overview.md) zusammengefasst.
+- [Projektübersicht](docs/project_overview.md) – Fragestellung, Datengrundlage und Ergebnisse
+- [Fachkonzept](docs/fachkonzept.md) – Planungsfrage, Anwendungsfälle und Annahmen
+- [Datenbereinigung](docs/PROJECT_DECISIONS_DATA_CLEANING.md) – Entscheidungen zur Aufbereitung der Verkaufsdaten
+- [Technisches Konzept](docs/technisches-konzept.md) – Features, zeitliche Datenteilung und Modellvergleich
+- [Architekturhandbuch](docs/architekturhandbuch.md) – Aufbau der Pipeline und Zusammenspiel der Komponenten
+- [Schnittstellen](docs/schnittstellen-dokumentation.md) – Ein- und Ausgabeformate der einzelnen Schritte
+- [Betriebshandbuch](docs/betriebshandbuch.md) – Installation, Konfiguration und Fehlerbehebung
+- [Testerhandbuch](docs/testerhandbuch.md) – Prüffälle für Pipeline und App
 
 ## Limitationen
 

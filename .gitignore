@@ -3,14 +3,15 @@ __pycache__/
 *.pyc
 .codex_tmp/
 .jupyter_runtime/
-docs/
-docs/origin/
-docs/final_presentation.md
-docs/final_presentation.pptx
-docs/build_final_presentation.ps1
-!docs/
-docs/**
+docs/*
 !docs/project_overview.md
+!docs/fachkonzept.md
+!docs/PROJECT_DECISIONS_DATA_CLEANING.md
+!docs/technisches-konzept.md
+!docs/architekturhandbuch.md
+!docs/schnittstellen-dokumentation.md
+!docs/betriebshandbuch.md
+!docs/testerhandbuch.md
 
 artifacts/
 mlflow_results/
