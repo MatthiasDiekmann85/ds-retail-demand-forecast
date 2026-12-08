@@ -8,7 +8,7 @@ vollstaendige lokale Pipeline von Rohdaten bis zur Streamlit-App umgesetzt.
 ## Projektursprung und Abgrenzung
 
 Dieses Repository ist die modularisierte und lokal reproduzierbare Umsetzung
-des Term-8-Time-Series-Projekts. Modellierung, Evaluationsstrategie und
+des Time-Series-Projekts. Modellierung, Evaluationsstrategie und
 App-Scope wurden fuer die finale Guayas-Demand-Planning-Demo angepasst.
 
 Das Repository enthaelt ausschliesslich den finalen Projektstand. Private
@@ -120,7 +120,7 @@ Time_Series_Projekt/
 │   ├── data_utils.py     # Laden, Filtern, Aufbereiten des App-Artefakts
 │   └── raw/              # Kaggle-Rohdaten (nicht committet)
 ├── model/
-│   ├── forecast_experiments.py  # MLflow-Experiment-Logik (Kapitel 8)
+│   ├── forecast_experiments.py  # MLflow-Experiment-Logik
 │   ├── model_utils.py    # Bundle- und Metrik-Loader
 │   ├── chapter8_model_configs.json
 │   └── run_mlflow_experiments.py
