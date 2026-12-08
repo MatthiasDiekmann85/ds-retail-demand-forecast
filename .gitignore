@@ -4,7 +4,6 @@ __pycache__/
 .codex_tmp/
 .jupyter_runtime/
 docs/*
-!docs/project_overview.md
 !docs/fachkonzept.md
 !docs/PROJECT_DECISIONS_DATA_CLEANING.md
 !docs/technisches-konzept.md
