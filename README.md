@@ -16,6 +16,24 @@ Die lokale Streamlit-Demo verwendet die mitgelieferten Tagesergebnisse. Für ein
 
 [Demo lokal starten](docs/betriebshandbuch.md#demo-lokal-starten) · [Analyse reproduzieren](docs/betriebshandbuch.md#pipeline-reproduzieren)
 
+### Python-Umgebung
+
+Die [Einrichtung mit uv](docs/betriebshandbuch.md#demo-lokal-starten) verwendet Python 3.12.13. In der eingerichteten Shell startet `uv run --locked streamlit run app/main.py` die Demo. Die direkten Paketversionen stehen in [pyproject.toml](pyproject.toml), die vollständige Auflösung in [uv.lock](uv.lock).
+
+| Bestandteil | Version | Herkunft |
+|---|---|---|
+| Python | 3.12.13 | belegt, Versionstabelle des finalen Colab-Notebooks |
+| pandas / numpy | 2.2.2 / 2.0.2 | belegt, dieselbe Tabelle |
+| scikit-learn / statsmodels / xgboost | 1.6.1 / 0.14.6 / 3.2.0 | belegt, dieselbe Tabelle |
+| matplotlib / seaborn | 3.10.0 / 0.13.2 | belegt, dieselbe Tabelle |
+| pyarrow / joblib | 23.0.1 / 1.5.3 | belegt, dieselbe Tabelle |
+| mlflow / streamlit | 3.11.1 / 1.56.0 | belegt, dieselbe Tabelle |
+| gdown / requests | 6.0.0 / 2.32.4 | belegt, dieselbe Tabelle |
+| darts | 0.40.0 | belegt, Installationsausgabe im Kursskript |
+| tensorflow / dask | 2.21.0 / 2025.2.0 | Näherung anhand lokal vorhandener Versionen |
+| pyngrok | 7.2.12 | Näherung für den Import im Kursskript |
+| ipykernel / nbclient | 6.29.5 / 0.10.2 | Näherung anhand lokal vorhandener Prüfwerkzeuge |
+
 ## Weitere Dokumentation
 
 | Frage | Dokument |

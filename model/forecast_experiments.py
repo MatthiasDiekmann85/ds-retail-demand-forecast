@@ -537,7 +537,7 @@ def run_lstm_validation_experiment(
     except ImportError as exc:
         raise ImportError(
             "TensorFlow/Keras ist fuer lstm_baseline erforderlich. "
-            "Installiere zuerst die Projekt-Dependencies aus requirements.txt."
+            "Richte die Projektumgebung mit uv sync --locked ein."
         ) from exc
 
     model_dir = root_dir / "artifacts" / "02_forecasting_modeling" / "08_ml_forecasting_model"
