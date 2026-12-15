@@ -11,15 +11,13 @@ Die kleine Ergebnistabelle und die Metadaten liegen im Repository. Mit diesen Da
    cd ds-retail-demand-forecast
    ~~~
 
-2. Unter Windows in jeder neuen PowerShell das Interpreterverzeichnis für dieses Projekt setzen. Der Installationsbefehl wird einmal benötigt.
+2. Python in der gemeinsamen uv-Ablage installieren und die Projektumgebung aus der Lockdatei erstellen.
 
-   ~~~powershell
-   $env:UV_PYTHON_INSTALL_DIR = Join-Path $env:APPDATA 'uv/python/ds-time-series-projekt'
-   uv python install 3.12.13 --no-bin --no-registry
+   ~~~bash
+   uv python install 3.12.13
    uv sync --locked
    ~~~
 
-   Unter Linux und macOS für die Shell `export UV_PYTHON_INSTALL_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/uv/python/ds-time-series-projekt"` setzen. Dann `uv python install 3.12.13 --no-bin` und `uv sync --locked` ausführen.
 3. Die Demo im Projektordner starten.
 
    ~~~bash

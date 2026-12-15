@@ -18,7 +18,7 @@ Die lokale Streamlit-Demo verwendet die mitgelieferten Tagesergebnisse. Für ein
 
 ### Python-Umgebung
 
-Die [Einrichtung mit uv](docs/betriebshandbuch.md#demo-lokal-starten) verwendet Python 3.12.13. In der eingerichteten Shell startet `uv run --locked streamlit run app/main.py` die Demo. Die direkten Paketversionen stehen in [pyproject.toml](pyproject.toml), die vollständige Auflösung in [uv.lock](uv.lock).
+Im Projektordner installiert `uv python install 3.12.13` den Interpreter. `uv sync --locked` erstellt die Projektumgebung mit den festgelegten Paketversionen. Anschließend startet `uv run --locked streamlit run app/main.py` die [Demo](docs/betriebshandbuch.md#demo-lokal-starten). Die direkten Paketversionen stehen in [pyproject.toml](pyproject.toml), die vollständige Auflösung in [uv.lock](uv.lock).
 
 | Bestandteil | Version | Herkunft |
 |---|---|---|
